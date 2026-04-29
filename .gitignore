@@ -1,0 +1,23 @@
+# Godot
+.godot/
+/android/
+*.translation
+export_presets.cfg
+
+# C# / .NET
+.vs/
+obj/
+bin/
+*.user
+*.suo
+*.userprefs
+
+# Rider
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Builds
+builds/
