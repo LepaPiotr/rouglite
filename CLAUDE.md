@@ -45,10 +45,11 @@ assets/
 
 ## Fazy projektu
 - [x] Faza 0 — Setup projektu, git, struktura
-- [ ] Faza 1 — Core loop: PlayerController, AutoShoot, EnemyBase, BasicRoom
+- [x] Faza 1 — Core loop: PlayerController, AutoShoot, EnemyBase, BasicRoom
 - [ ] Faza 2 — Dungeon: proceduralne pokoje, RoomTransition
 - [ ] Faza 3 — Roguelite loop: StatsComponent, UpgradeSystem, RunManager
 - [ ] Faza 4 — Content: więcej wrogów, broni, boss
 
 ## Aktualna faza
-**Faza 1** — zaczynamy od PlayerController
+**Faza 1** — DONE: PlayerController, AutoShoot, EnemyBase, BasicRoom, ProjectilePool  
+**Następna faza: Faza 2** — Dungeon: proceduralne pokoje, RoomTransition

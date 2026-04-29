@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://cx7dunroom01"]
+
+[ext_resource type="Script" path="res://scenes/dungeon/Room.cs" id="1_room"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/BasicEnemy.tscn" id="3_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/Projectile.tscn" id="4_proj"]
+[ext_resource type="Script" path="res://scenes/projectiles/ProjectilePool.cs" id="5_pool"]
+[ext_resource type="PackedScene" path="res://scenes/dungeon/RoomExit.tscn" id="6_exit"]
+[ext_resource type="PackedScene" path="res://scenes/ui/FadeLayer.tscn" id="7_fade"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(960, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bot"]
+size = Vector2(960, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
+size = Vector2(32, 576)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_right"]
+size = Vector2(32, 576)
+
+[node name="Room" type="Node2D"]
+script = ExtResource("1_room")
+EnemyScene = ExtResource("3_enemy")
+
+[node name="Floor" type="Polygon2D" parent="."]
+color = Color(0.13, 0.13, 0.13, 1)
+polygon = PackedVector2Array(32, 32, 928, 32, 928, 608, 32, 608)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(480, 16)
+shape = SubResource("RectangleShape2D_top")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(480, 624)
+shape = SubResource("RectangleShape2D_bot")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(16, 320)
+shape = SubResource("RectangleShape2D_left")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(944, 320)
+shape = SubResource("RectangleShape2D_right")
+
+[node name="ProjectilePool" type="Node2D" parent="."]
+script = ExtResource("5_pool")
+ProjectileScene = ExtResource("4_proj")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(480, 320)
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Spawn1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(180, 150)
+
+[node name="Spawn2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(480, 150)
+
+[node name="Spawn3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(780, 150)
+
+[node name="Spawn4" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(150, 320)
+
+[node name="Spawn5" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(810, 320)
+
+[node name="Spawn6" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(180, 490)
+
+[node name="Spawn7" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(480, 490)
+
+[node name="Spawn8" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(780, 490)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="RoomExit" parent="." instance=ExtResource("6_exit")]
+position = Vector2(480, 570)
+
+[node name="FadeLayer" parent="." instance=ExtResource("7_fade")]
