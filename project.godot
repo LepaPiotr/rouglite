@@ -21,6 +21,7 @@ config/main_scene="res://scenes/dungeon/Room.tscn"
 EventBus="*res://scenes/autoloads/EventBus.cs"
 GameManager="*res://scenes/autoloads/GameManager.cs"
 DungeonGenerator="*res://scenes/dungeon/DungeonGenerator.cs"
+RunManager="*res://scenes/autoloads/RunManager.cs"
 
 [dotnet]
 

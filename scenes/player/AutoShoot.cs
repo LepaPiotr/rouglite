@@ -4,6 +4,8 @@ public partial class AutoShoot : Node
 {
     [Export] public float Range = 350f;
     [Export] public float FireRate = 1.5f;
+    [Export] public int ProjectileCount = 1;
+    [Export] public float SpreadAngleDeg = 20f;
 
     private float _cooldown;
     private ProjectilePool _pool;
@@ -12,7 +14,6 @@ public partial class AutoShoot : Node
     public override void _Ready()
     {
         _owner2D = GetParent<Node2D>();
-        // Pool is found after the scene is fully ready
     }
 
     public override void _Process(double delta)
@@ -28,9 +29,26 @@ public partial class AutoShoot : Node
 
         _cooldown = 1f / FireRate;
         Vector2 dir = _owner2D.GlobalPosition.DirectionTo(target.GlobalPosition);
+
+        if (ProjectileCount <= 1)
+        {
+            Fire(dir);
+        }
+        else
+        {
+            float totalSpread = SpreadAngleDeg * (ProjectileCount - 1);
+            float startAngle = Mathf.DegToRad(-totalSpread / 2f);
+            for (int i = 0; i < ProjectileCount; i++)
+                Fire(dir.Rotated(startAngle + Mathf.DegToRad(i * SpreadAngleDeg)));
+        }
+    }
+
+    private void Fire(Vector2 dir)
+    {
         Projectile p = _pool?.Get();
-        if (p != null)
-            p.Activate(_owner2D.GlobalPosition, dir);
+        if (p == null) return;
+        p.Damage = RunManager.Instance?.Damage ?? p.Damage;
+        p.Activate(_owner2D.GlobalPosition, dir);
     }
 
     private Node2D FindNearest()

@@ -6,6 +6,7 @@ public partial class EventBus : Node
 
     [Signal] public delegate void EnemyDiedEventHandler(Node enemy);
     [Signal] public delegate void PlayerDiedEventHandler();
+    [Signal] public delegate void PlayerHPChangedEventHandler(int currentHP, int maxHP);
     [Signal] public delegate void RoomClearedEventHandler();
 
     public override void _Ready()

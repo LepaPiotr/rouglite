@@ -11,7 +11,13 @@ public partial class RoomExit : Area2D
     {
         if (body is not Player) return;
         Monitoring = false;
+
+        var upgradeScreen = GetTree().GetFirstNodeInGroup("upgrade_screen") as UpgradeScreen;
         var fade = GetTree().GetFirstNodeInGroup("fade_layer") as FadeLayer;
-        fade?.FadeOut(() => DungeonGenerator.Instance.NextRoom());
+
+        if (upgradeScreen != null)
+            upgradeScreen.Show(() => fade?.FadeOut(() => DungeonGenerator.Instance.NextRoom()));
+        else
+            fade?.FadeOut(() => DungeonGenerator.Instance.NextRoom());
     }
 }

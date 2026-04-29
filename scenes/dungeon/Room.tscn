@@ -7,6 +7,11 @@
 [ext_resource type="Script" path="res://scenes/projectiles/ProjectilePool.cs" id="5_pool"]
 [ext_resource type="PackedScene" path="res://scenes/dungeon/RoomExit.tscn" id="6_exit"]
 [ext_resource type="PackedScene" path="res://scenes/ui/FadeLayer.tscn" id="7_fade"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="8_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/UpgradeScreen.tscn" id="9_upg"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/FastEnemy.tscn" id="10_fast"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/TankEnemy.tscn" id="11_tank"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/BossEnemy.tscn" id="12_boss"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(960, 32)
@@ -22,7 +27,8 @@ size = Vector2(32, 576)
 
 [node name="Room" type="Node2D"]
 script = ExtResource("1_room")
-EnemyScene = ExtResource("3_enemy")
+EnemyScenes = Array[PackedScene]([ExtResource("3_enemy"), ExtResource("10_fast"), ExtResource("11_tank")])
+BossScene = ExtResource("12_boss")
 
 [node name="Floor" type="Polygon2D" parent="."]
 color = Color(0.13, 0.13, 0.13, 1)
@@ -87,3 +93,7 @@ position = Vector2(780, 490)
 position = Vector2(480, 570)
 
 [node name="FadeLayer" parent="." instance=ExtResource("7_fade")]
+
+[node name="HUD" parent="." instance=ExtResource("8_hud")]
+
+[node name="UpgradeScreen" parent="." instance=ExtResource("9_upg")]

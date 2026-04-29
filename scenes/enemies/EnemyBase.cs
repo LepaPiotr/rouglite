@@ -4,6 +4,7 @@ public partial class EnemyBase : CharacterBody2D
 {
     [Export] public int MaxHealth = 50;
     [Export] public float MoveSpeed = 80f;
+    [Export] public int ContactDamage = 10;
 
     protected int _health;
     private Node2D _player;

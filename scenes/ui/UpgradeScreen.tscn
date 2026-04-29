@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cyaupgscreen1"]
+
+[ext_resource type="Script" path="res://scenes/ui/UpgradeScreen.cs" id="1_upg"]
+
+[node name="UpgradeScreen" type="CanvasLayer"]
+layer = 15
+process_mode = 3
+script = ExtResource("1_upg")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -120.0
+offset_right = 350.0
+offset_bottom = 120.0
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+text = "Choose an Upgrade"
+horizontal_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="Panel/VBox"]
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Card0" type="Button" parent="Panel/VBox/Cards"]
+custom_minimum_size = Vector2(200, 80)
+text = "Upgrade 0"
+
+[node name="Card1" type="Button" parent="Panel/VBox/Cards"]
+custom_minimum_size = Vector2(200, 80)
+text = "Upgrade 1"
+
+[node name="Card2" type="Button" parent="Panel/VBox/Cards"]
+custom_minimum_size = Vector2(200, 80)
+text = "Upgrade 2"

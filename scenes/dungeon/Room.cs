@@ -3,7 +3,8 @@ using System.Collections.Generic;
 
 public partial class Room : Node2D
 {
-    [Export] public PackedScene EnemyScene;
+    [Export] public PackedScene[] EnemyScenes;
+    [Export] public PackedScene BossScene;
 
     private Node2D _enemyContainer;
     private Node2D _spawnPoints;
@@ -35,9 +36,15 @@ public partial class Room : Node2D
 
     private void SpawnEnemies()
     {
-        if (EnemyScene == null)
+        if (DungeonGenerator.Instance.IsBossRoom)
         {
-            GD.PrintErr("Room: EnemyScene not assigned!");
+            SpawnBoss();
+            return;
+        }
+
+        if (EnemyScenes == null || EnemyScenes.Length == 0)
+        {
+            GD.PrintErr("Room: EnemyScenes not assigned!");
             OpenExit();
             return;
         }
@@ -46,9 +53,10 @@ public partial class Room : Node2D
         var positions = PickSpawnPositions(enemyCount);
         _aliveCount = positions.Count;
 
+        int roomIdx = DungeonGenerator.Instance.CurrentRoomIndex;
         foreach (var pos in positions)
         {
-            var enemy = EnemyScene.Instantiate<EnemyBase>();
+            var enemy = CreateEnemyForRoom(roomIdx);
             enemy.MoveSpeed *= speedMult;
             enemy.MaxHealth *= healthMult;
             enemy.Position = pos;
@@ -57,6 +65,36 @@ public partial class Room : Node2D
 
         if (_aliveCount == 0)
             OpenExit();
+    }
+
+    private EnemyBase CreateEnemyForRoom(int roomIdx)
+    {
+        PackedScene scene;
+        int types = EnemyScenes.Length;
+
+        if (types == 1 || roomIdx < 3)
+            scene = EnemyScenes[0];
+        else if (roomIdx < 6 || types < 3)
+            scene = EnemyScenes[(int)(GD.Randi() % 2)];
+        else
+            scene = EnemyScenes[(int)(GD.Randi() % (uint)types)];
+
+        return scene.Instantiate<EnemyBase>();
+    }
+
+    private void SpawnBoss()
+    {
+        if (BossScene == null)
+        {
+            GD.PrintErr("Room: BossScene not assigned!");
+            OpenExit();
+            return;
+        }
+
+        var boss = BossScene.Instantiate<EnemyBase>();
+        boss.Position = new Vector2(480, 180);
+        _enemyContainer.AddChild(boss);
+        _aliveCount = 1;
     }
 
     private List<Vector2> PickSpawnPositions(int count)
