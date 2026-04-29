@@ -21,23 +21,26 @@ Mobilna gra roguelite 2D inspirowana Archero.
 - Komentarze i nazwy zmiennych: **angielski**
 
 ## Architektura
-- **EventBus** (Autoload) — komunikacja między systemami bez bezpośrednich referencji
-- **GameManager** (Autoload) — stan gry, przejścia między scenami
+- **EventBus** (Autoload) — sygnały: EnemyDied, PlayerDied, PlayerHPChanged, RoomCleared
+- **GameManager** (Autoload) — stan gry
+- **RunManager** (Autoload) — statystyki gracza per-run (HP, Speed, FireRate, Range, Damage, ProjectileCount)
+- **DungeonGenerator** (Autoload) — postęp runu, konfiguracja pokoi, IsBossRoom
 - Każdy enemy dziedziczy z `EnemyBase.cs`
 - Projektyle przez object pool (`ProjectilePool`)
+- HP wyświetlane jako punkty (np. "HP: 75/100"), nie procenty
 
 ## Struktura katalogów
 ```
 scenes/
-  autoloads/    # GameManager, EventBus
-  player/       # Player.tscn, Player.cs, komponenty
-  enemies/      # EnemyBase.cs, konkretne typy wrogów
+  autoloads/    # EventBus, GameManager, RunManager, DungeonGenerator
+  player/       # Player.tscn, Player.cs, AutoShoot.cs, StatsComponent.cs
+  enemies/      # EnemyBase, BasicEnemy, FastEnemy, TankEnemy, BossEnemy
   projectiles/  # Projectile.cs, ProjectilePool.cs
-  dungeon/      # DungeonGenerator.cs, Room.tscn
-  ui/           # HUD.tscn, UpgradeScreen.tscn
+  dungeon/      # DungeonGenerator.cs, Room.tscn, RoomExit.tscn
+  ui/           # HUD.tscn, UpgradeScreen.tscn, FadeLayer.tscn
 resources/
-  items/        # ItemData resources
-  enemies/      # EnemyData resources
+  items/
+  enemies/
 assets/
   sprites/
   audio/
@@ -46,10 +49,10 @@ assets/
 ## Fazy projektu
 - [x] Faza 0 — Setup projektu, git, struktura
 - [x] Faza 1 — Core loop: PlayerController, AutoShoot, EnemyBase, BasicRoom
-- [ ] Faza 2 — Dungeon: proceduralne pokoje, RoomTransition
-- [ ] Faza 3 — Roguelite loop: StatsComponent, UpgradeSystem, RunManager
-- [ ] Faza 4 — Content: więcej wrogów, broni, boss
+- [x] Faza 2 — Dungeon: proceduralne pokoje, RoomTransition, FadeLayer
+- [x] Faza 3 — Roguelite loop: StatsComponent, UpgradeSystem, RunManager, HUD
+- [x] Faza 4 — Content: FastEnemy, TankEnemy, BossEnemy, spread shot, boss rooms
 
 ## Aktualna faza
-**Faza 1** — DONE: PlayerController, AutoShoot, EnemyBase, BasicRoom, ProjectilePool  
-**Następna faza: Faza 2** — Dungeon: proceduralne pokoje, RoomTransition
+**Wszystkie fazy ukończone.** Gra jest grywalnym prototypem — 10 pokoi, boss na pokoju 5 i 10,
+12 ulepszeń, system obrażeń kontaktowych, fade transitions.

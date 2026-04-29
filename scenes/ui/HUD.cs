@@ -2,12 +2,12 @@ using Godot;
 
 public partial class HUD : CanvasLayer
 {
-    private ProgressBar _hpBar;
+    private Label _hpLabel;
     private Label _roomLabel;
 
     public override void _Ready()
     {
-        _hpBar   = GetNode<ProgressBar>("HPContainer/HPBar");
+        _hpLabel   = GetNode<Label>("HPContainer/HPLabel");
         _roomLabel = GetNode<Label>("RoomLabel");
 
         EventBus.Instance.PlayerHPChanged += OnPlayerHPChanged;
@@ -27,11 +27,7 @@ public partial class HUD : CanvasLayer
     private void OnPlayerHPChanged(int current, int max) => UpdateHP(current, max);
     private void OnRoomCleared() => UpdateRoom();
 
-    private void UpdateHP(int current, int max)
-    {
-        _hpBar.MaxValue = max;
-        _hpBar.Value = current;
-    }
+    private void UpdateHP(int current, int max) => _hpLabel.Text = $"HP: {current}/{max}";
 
     private void UpdateRoom()
     {
